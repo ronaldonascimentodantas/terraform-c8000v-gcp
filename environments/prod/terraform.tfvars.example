@@ -1,0 +1,53 @@
+# =============================================================================
+# Production Environment — terraform.tfvars.example
+# =============================================================================
+
+project_id  = "my-gcp-project-prod"
+region      = "us-central1"
+zones       = ["us-central1-a", "us-central1-b"]
+environment = "prod"
+name_prefix = "hybrid"
+
+# Transit VPC
+transit_vpc_cidr = "10.20.1.0/24"
+
+# Workload VPC peering
+workload_vpc_self_link = "projects/my-gcp-project-prod/global/networks/workload-vpc"
+workload_vpc_name      = "workload"
+
+# C8000V Compute — production sizing
+c8000v_machine_type = "n2-standard-8"
+c8000v_image        = "projects/cisco-public/global/images/family/cisco-c8k-177"
+c8000v_disk_size_gb = 32
+c8000v_disk_type    = "pd-ssd"
+
+# BGP
+c8000v_asn       = 65001
+cloud_router_asn = 65002
+
+# IPsec — use Secret Manager reference in CI/CD
+on_prem_peer_ip      = "198.51.100.1"
+ipsec_pre_shared_key = "" # Injected via TF_VAR_ipsec_pre_shared_key
+
+# Tunnel
+tunnel_mtu = 1400
+tcp_mss    = 1360
+
+# On-prem prefixes
+advertised_on_prem_cidrs = [
+  "172.16.0.0/12",
+  "10.0.0.0/8",
+]
+
+# ILB
+health_check_port = 22
+
+# Access control — restrict to bastion/VPN ranges only
+allowed_ssh_cidrs = ["10.200.0.0/24"]
+
+# Labels
+labels = {
+  team        = "network-engineering"
+  cost_center = "infrastructure"
+  criticality = "high"
+}

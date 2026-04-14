@@ -1,0 +1,9 @@
+# Hybrid Connectivity — Cisco C8000V on GCP
+# Network module changes require review from network-engineering
+
+* @ronaldodantas
+
+/modules/transit-vpc/  @ronaldodantas
+/modules/c8000v/       @ronaldodantas
+/modules/ncc/          @ronaldodantas
+/modules/ilb/          @ronaldodantas

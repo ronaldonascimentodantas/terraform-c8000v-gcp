@@ -1,0 +1,51 @@
+# =============================================================================
+# Development Environment — terraform.tfvars.example
+# Copy to terraform.tfvars and fill in your values.
+# =============================================================================
+
+project_id  = "my-gcp-project-dev"
+region      = "us-central1"
+zones       = ["us-central1-a", "us-central1-b"]
+environment = "dev"
+name_prefix = "hybrid"
+
+# Transit VPC
+transit_vpc_cidr = "10.10.1.0/24"
+
+# Workload VPC peering (set to "" to skip)
+workload_vpc_self_link = ""
+workload_vpc_name      = "workload"
+
+# C8000V Compute
+c8000v_machine_type = "n2-standard-4" # n2-standard-8 for prod
+c8000v_image        = "projects/cisco-public/global/images/family/cisco-c8k-177"
+c8000v_disk_size_gb = 16
+c8000v_disk_type    = "pd-ssd"
+
+# BGP
+c8000v_asn       = 65001
+cloud_router_asn = 65002
+
+# IPsec
+on_prem_peer_ip      = "203.0.113.1" # Replace with your DC public IP
+ipsec_pre_shared_key = "REPLACE_WITH_STRONG_PSK"
+tunnel_mtu           = 1400
+tcp_mss              = 1360
+
+# On-prem prefixes to advertise into GCP
+advertised_on_prem_cidrs = [
+  "172.16.0.0/12",
+  "10.0.0.0/8",
+]
+
+# ILB
+health_check_port = 22
+
+# Access control
+allowed_ssh_cidrs = ["10.0.0.0/8"] # Restrict to corporate ranges
+
+# Labels
+labels = {
+  team        = "network-engineering"
+  cost_center = "infrastructure"
+}
